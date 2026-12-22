@@ -149,7 +149,7 @@ ${o.body}
     <span>TE Printline GmbH · Ladenburger Straße&nbsp;7 · 68519&nbsp;Viernheim · <a href="${TEL}"><span class="nw">${PHONE}</span></a></span>
     <span><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="${footShop}">Shop&nbsp;frankierfarbe.de</a></span>
   </div>
-</footer>${(o.js || []).map(j => '\n<script src="' + j + '" defer></script>').join('')}
+</footer>${(o.js || []).concat('/assets/weihnachten.js').map(j => '\n<script src="' + j + '" defer></script>').join('')}
 </body>
 </html>
 `;

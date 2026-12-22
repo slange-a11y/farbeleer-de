@@ -1,4 +1,5 @@
-/* Weihnachtsgruß auf der Startseite: Weihnachtsmann mit Schnee, dazu Schneeflocken am Mauszeiger.
+/* Weihnachtsgruß auf der Startseite: Weihnachtsmann mit Schnee.
+   Dazu Schneeflocken am Mauszeiger auf allen Seiten.
    Vorlage: weihnachten.js von te-postbox.de.
    Läuft nur im Zeitraum VON bis BIS und schaltet sich danach selbst ab.
    Desktop (ab 1001px): Fenster in der Mitte. Handy und Tablet: kleine Karte am unteren Rand,
@@ -14,6 +15,8 @@
   var ruhig=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   var spurNachVorn=ruhig?function(){}:mausSchnee();
 
+  /* ab hier nur das Fenster, nur auf der Startseite */
+  if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
   if(document.referrer.indexOf(location.origin+'/')===0)return;
   var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
   if(nav&&nav.type==='back_forward')return;
